@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<TargetEndpoint name="NvidiaNimTarget">
+  <Description/>
+  <FaultRules/>
+  <PreFlow name="PreFlow">
+    <Request>
+      <Step>
+        <Name>GetNvidiaNimKey</Name>
+      </Step>
+      <Step>
+        <Name>SetNvidiaNimTarget</Name>
+      </Step>
+    </Request>
+    <Response/>
+  </PreFlow>
+  <Flows/>
+  <HTTPTargetConnection>
+    <Properties/>
+    <URL>https://integrate.api.nvidia.com/v1/chat/completions</URL>
+  </HTTPTargetConnection>
+</TargetEndpoint>

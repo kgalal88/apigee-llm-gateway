@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ExtractVariables name="EV-ExtractProvider" continueOnError="false" enabled="true">
+  <Source>request</Source>
+  <JSONPayload>
+    <Variable name="provider" type="string">
+      <JSONPath>$.provider</JSONPath>
+    </Variable>
+    <Variable name="model" type="string">
+      <JSONPath>$.model</JSONPath>
+    </Variable>
+  </JSONPayload>
+</ExtractVariables>

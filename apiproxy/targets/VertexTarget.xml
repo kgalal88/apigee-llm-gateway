@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<TargetEndpoint name="VertexTarget">
+  <PreFlow name="PreFlow">
+    <Request>
+      <Step>
+        <Name>AM-Set-Vertex-Headers</Name>
+      </Step>
+    </Request>
+  </PreFlow>
+  <HTTPTargetConnection>
+    <Properties>
+      <Property name="success.codes">200,201</Property>
+    </Properties>
+    <SSLInfo>
+      <Enabled>true</Enabled>
+    </SSLInfo>
+    <Authentication>
+      <GoogleAccessToken>
+        <Scopes>
+          <Scope>https://www.googleapis.com/auth/cloud-platform</Scope>
+        </Scopes>
+      </GoogleAccessToken>
+    </Authentication>
+    <URL>https://aiplatform.googleapis.com/v1/projects/project-0e82d2d8-6ad2-4257-b3d/locations/global/endpoints/openapi/chat/completions</URL>
+  </HTTPTargetConnection>
+</TargetEndpoint>

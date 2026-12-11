@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<KeyValueMapOperations name="GetNvidiaNimKey" mapIdentifier="nvidia-nim-kvm" continueOnError="false" enabled="true">
+  <Scope>environment</Scope>
+  <Get assignTo="private.nvidiaNimApiKey">
+    <Key>
+      <Parameter>nvidianim-api-key</Parameter>
+    </Key>
+  </Get>
+</KeyValueMapOperations>

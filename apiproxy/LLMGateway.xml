@@ -1,0 +1,37 @@
+<APIProxy revision="18" name="LLMGateway">
+    <DisplayName></DisplayName>
+    <Description></Description>
+    <CreatedAt>1796992917276</CreatedAt>
+    <LastModifiedAt>1796992969473</LastModifiedAt>
+    <BasePaths>/llmgateway</BasePaths>
+    <Policies>
+        <Policy>EV-ExtractProvider</Policy>
+        <Policy>VerifyClientKey</Policy>
+        <Policy>GetBedrockKey</Policy>
+        <Policy>SetBedrockTarget</Policy>
+        <Policy>AM-Set-Vertex-Headers</Policy>
+        <Policy>Qu-RateLimit</Policy>
+        <Policy>SA-Throttle</Policy>
+        <Policy>RF-WrongApp</Policy>
+        <Policy>TransformOpenAIToBedrock</Policy>
+        <Policy>TransformBedrockToOpenAI</Policy>
+        <Policy>AddProviderToResponse</Policy>
+        <Policy>SetNvidiaNimTarget</Policy>
+        <Policy>GetNvidiaNimKey</Policy>
+        <Policy>RemoveProviderFromRequest</Policy>
+    </Policies>
+    <ProxyEndpoints>
+        <ProxyEndpoint>default</ProxyEndpoint>
+    </ProxyEndpoints>
+    <Resources>
+        <Resource>jsc://TransformOpenAIToBedrock.js</Resource>
+        <Resource>jsc://TransformBedrockToOpenAI.js</Resource>
+        <Resource>jsc://AddProviderToResponse.js</Resource>
+        <Resource>jsc://RemoveProviderFromRequest.js</Resource>
+    </Resources>
+    <TargetEndpoints>
+        <TargetEndpoint>BedrockTarget</TargetEndpoint>
+        <TargetEndpoint>NvidiaNimTarget</TargetEndpoint>
+        <TargetEndpoint>VertexTarget</TargetEndpoint>
+    </TargetEndpoints>
+</APIProxy>

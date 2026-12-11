@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<AssignMessage name="SetNvidiaNimTarget" continueOnError="false" enabled="true">
+  <AssignVariable>
+    <Name>target.url</Name>
+    <Value>https://integrate.api.nvidia.com/v1/chat/completions</Value>
+  </AssignVariable>
+  <AssignVariable>
+    <Name>target.copy.pathsuffix</Name>
+    <Value>false</Value>
+  </AssignVariable>
+  <Set>
+    <Headers>
+      <Header name="Authorization">Bearer {private.nvidiaNimApiKey}</Header>
+      <Header name="Content-Type">application/json</Header>
+    </Headers>
+  </Set>
+  <Remove>
+    <Headers>
+      <Header name="x-api-key"/>
+    </Headers>
+  </Remove>
+  <AssignTo createNew="false" type="request"/>
+</AssignMessage>

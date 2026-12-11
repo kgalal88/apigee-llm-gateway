@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ProxyEndpoint name="default">
+  <Description/>
+  <FaultRules/>
+  <PreFlow name="PreFlow">
+    <Request>
+      <Step>
+        <Name>Qu-RateLimit</Name>
+      </Step>
+      <Step>
+        <Name>SA-Throttle</Name>
+      </Step>
+      <Step>
+        <Name>VerifyClientKey</Name>
+      </Step>
+      <Step>
+        <Name>RF-WrongApp</Name>
+        <Condition>developer.app.name != "TechnicalRecruiter"</Condition>
+      </Step>
+      <Step>
+        <Name>EV-ExtractProvider</Name>
+      </Step>
+      <Step>
+        <Name>RemoveProviderFromRequest</Name>
+      </Step>
+    </Request>
+    <Response/>
+  </PreFlow>
+  <PostFlow name="PostFlow">
+    <Request/>
+    <Response>
+      <Step>
+        <Name>AddProviderToResponse</Name>
+        <Condition>provider = "vertex" and response.status.code = 200</Condition>
+      </Step>
+      <Step>
+        <Name>AddProviderToResponse</Name>
+        <Condition>provider = "nvidianim" and response.status.code = 200</Condition>
+      </Step>
+      <Step>
+        <Name>TransformBedrockToOpenAI</Name>
+        <Condition>
+            provider = "bedrock" and response.status.code = 200
+        </Condition>
+      </Step>
+    </Response>
+  </PostFlow>
+  <HTTPProxyConnection>
+    <BasePath>/llmgateway</BasePath>
+    <Properties/>
+  </HTTPProxyConnection>
+  <RouteRule name="RouteToVertex">
+    <Condition>provider = "vertex"</Condition>
+    <TargetEndpoint>VertexTarget</TargetEndpoint>
+  </RouteRule>
+  <RouteRule name="RouteToBedrock">
+    <Condition>provider = "bedrock"</Condition>
+    <TargetEndpoint>BedrockTarget</TargetEndpoint>
+  </RouteRule>
+  <RouteRule name="RouteToNvidiaNim">
+    <Condition>provider = "nvidianim"</Condition>
+    <TargetEndpoint>NvidiaNimTarget</TargetEndpoint>
+  </RouteRule>
+</ProxyEndpoint>

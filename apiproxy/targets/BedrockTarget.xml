@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<TargetEndpoint name="BedrockTarget">
+  <PreFlow name="PreFlow">
+    <Request>
+      <Step>
+        <Name>GetBedrockKey</Name>
+      </Step>
+      <Step>
+        <Name>TransformOpenAIToBedrock</Name>
+      </Step>
+      <Step>
+        <Name>SetBedrockTarget</Name>
+      </Step>
+    </Request>
+    <Response/>
+  </PreFlow>
+  <HTTPTargetConnection>
+    <URL>https://bedrock-runtime.eu-north-1.amazonaws.com</URL>
+  </HTTPTargetConnection>
+</TargetEndpoint>

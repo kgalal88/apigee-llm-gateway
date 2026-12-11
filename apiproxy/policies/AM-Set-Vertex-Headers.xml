@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<AssignMessage name="AM-Set-Vertex-Headers">
+  <Set>
+    <Headers>
+      <Header name="Content-Type">application/json</Header>
+      <Header name="x-goog-api-client">vertex-agent-studio-export/1</Header>
+    </Headers>
+  </Set>
+  <IgnoreUnresolvedVariables>true</IgnoreUnresolvedVariables>
+</AssignMessage>
