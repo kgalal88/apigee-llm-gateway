@@ -256,6 +256,3 @@ The deployment must include:
 ## Related Medium Article
 https://medium.com/@khalid.mtwaly/one-api-three-model-providers-building-a-multi-provider-llm-gateway-with-apigee-x-292175f282c1
 
-## Author
-https://www.linkedin.com/in/khalidgalal
-
