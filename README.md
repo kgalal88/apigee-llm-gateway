@@ -253,3 +253,6 @@ The deployment must include:
 # Nvidia NIM
 <img width="1100" height="694" alt="image" src="https://github.com/user-attachments/assets/50bff4ce-e812-4645-834b-399d2e5975a7" />
 
+## Related Medium Article
+https://medium.com/@khalid.mtwaly/one-api-three-model-providers-building-a-multi-provider-llm-gateway-with-apigee-x-292175f282c1
+
