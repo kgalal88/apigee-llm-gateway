@@ -121,9 +121,9 @@ The gateway converts this OpenAI-style payload into Bedrock Converse format befo
 ```mermaid
 sequenceDiagram
     participant C as Client
-    participant A as Apigee LLMGateway
-    participant V as Vertex AI
-    participant B as AWS Bedrock
+    participant A as Apigee X LLMGateway
+    participant V as GCP VertexAI
+    participant B as AWS Bedrock 
     participant N as NVIDIA NIM
 
     C->>A: POST /llmgateway with x-api-key
@@ -137,11 +137,13 @@ sequenceDiagram
         V-->>A: Chat completion response
         A->>A: Add provider to successful response
     else provider = bedrock
+        A->>A: Load bedrock-api-key from aws-bedrock-kvm
         A->>A: Convert OpenAI request to Bedrock Converse
         A->>B: Invoke Bedrock model
         B-->>A: Bedrock Converse response
         A->>A: Convert response to OpenAI format
     else provider = nvidianim
+        A->>A: Load nvidianim-api-key from nvidia-nim-kvm
         A->>N: Forward OpenAI-compatible request
         N-->>A: Chat completion response
         A->>A: Add provider to successful response
@@ -226,7 +228,6 @@ apiproxy/
   targets/                       # Vertex, Bedrock, and NVIDIA targets
   policies/                      # Apigee policies
   resources/jsc/                 # Request/response transformations
-proxy.zip                        # Downloaded proxy bundle
 ```
 
 ## Deploy
@@ -240,4 +241,3 @@ The deployment must include:
 - A consumer API key accepted by `VerifyClientKey`.
 - The AWS and NVIDIA environment KVM entries.
 - Google Cloud IAM permissions for the Vertex target.
-# apigee-llm-gateway
