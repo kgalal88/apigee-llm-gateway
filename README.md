@@ -241,3 +241,15 @@ The deployment must include:
 - A consumer API key accepted by `VerifyClientKey`.
 - The AWS and NVIDIA environment KVM entries.
 - Google Cloud IAM permissions for the Vertex target.
+
+## Demo
+
+# GCP VertexAI
+<img width="1100" height="693" alt="image" src="https://github.com/user-attachments/assets/002d320d-5d5b-405a-a37d-c8b9d717cd24" />
+
+# AWS Bedrock
+<img width="1100" height="584" alt="image" src="https://github.com/user-attachments/assets/cd05bfef-39e5-4e38-99df-0971f28f30d9" />
+
+# Nvidia NIM
+<img width="1100" height="694" alt="image" src="https://github.com/user-attachments/assets/50bff4ce-e812-4645-834b-399d2e5975a7" />
+
